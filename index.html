@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="프론트엔드 개발자 포트폴리오">
+  <title>YourName - 포트폴리오</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #f8f9fa;
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #f8f9fa;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    .section-heading {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #1e293b;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      display: inline-block;
+      padding-bottom: 0.5rem;
+      border-bottom: 2px solid #1e293b;
+    }
+
+    .tag-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #475569;
+      background: #e2e8f0;
+      border: 1px solid #cbd5e1;
+      border-radius: 9999px;
+      padding: 4px 12px;
+      font-weight: 500;
+    }
+
+    .content-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .sidebar {
+      background: #ffffff;
+      border-right: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50 text-slate-900 font-sans antialiased">
+
+  <!-- Navigation -->
+  <nav class="bg-white border-b border-gray-200 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Back Link -->
+      <a href="#" class="text-sm text-gray-600 hover:text-gray-900 transition-colors flex items-center gap-1">
+        ← all experts
+      </a>
+
+      <!-- Nav Links -->
+      <ul class="hidden md:flex gap-12 text-sm">
+        <li><a href="#about" class="text-gray-900 font-medium border-b-2 border-gray-900">ABOUT</a></li>
+        <li><a href="#skills" class="text-gray-500 hover:text-gray-900 transition-colors">SKILLS</a></li>
+        <li><a href="#experience" class="text-gray-500 hover:text-gray-900 transition-colors">EXPERIENCE</a></li>
+        <li><a href="#projects" class="text-gray-500 hover:text-gray-900 transition-colors">PROJECTS</a></li>
+      </ul>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-gray-600 hover:text-gray-900 transition-colors" aria-label="Toggle menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200 px-6 py-4 flex flex-col gap-3 text-sm">
+      <a href="#about" class="text-gray-900 font-medium py-2">ABOUT</a>
+      <a href="#skills" class="text-gray-600 hover:text-gray-900 transition-colors py-2">SKILLS</a>
+      <a href="#experience" class="text-gray-600 hover:text-gray-900 transition-colors py-2">EXPERIENCE</a>
+      <a href="#projects" class="text-gray-600 hover:text-gray-900 transition-colors py-2">PROJECTS</a>
+    </div>
+  </nav>
+
+  <main class="flex min-h-screen">
+    <!-- Left Sidebar -->
+    <aside class="w-72 sidebar sticky top-20 h-screen overflow-y-auto">
+      <div class="px-8 py-8">
+        <!-- Profile Section -->
+        <div class="text-center">
+          <!-- Profile Image -->
+          <div class="w-32 h-32 mx-auto mb-6 rounded-full bg-gradient-to-br from-gray-300 to-gray-400 flex items-center justify-center text-5xl font-bold text-white shadow-md">
+            Y
+          </div>
+
+          <!-- Name -->
+          <h1 class="text-2xl font-bold text-gray-900 mb-1">YourName</h1>
+          <p class="text-sm text-gray-600 mb-6">(pronouns)</p>
+
+          <!-- Contact Info -->
+          <div class="space-y-3 mb-6 border-b border-gray-200 pb-6">
+            <div class="flex items-center justify-center gap-2 text-sm">
+              <span>📞</span>
+              <a href="tel:0000-0000-0000" class="text-blue-600 hover:underline">000-0000-0000</a>
+            </div>
+            <div class="flex items-center justify-center gap-2 text-sm">
+              <span>✉️</span>
+              <a href="mailto:your@email.com" class="text-blue-600 hover:underline">your@email.com</a>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div class="mb-8">
+            <p class="text-sm font-semibold text-gray-900 mb-2">프론트엔드 개발자</p>
+            <p class="text-xs text-gray-600 leading-relaxed">
+              React와 바닐라 웹 기술로 깔끔하고 현대적인 UI를 만들고 있습니다.
+            </p>
+          </div>
+
+          <!-- CTA Button -->
+          <button class="w-full bg-black text-white rounded-full py-3 text-sm font-semibold hover:bg-gray-900 transition-colors flex items-center justify-center gap-2">
+            <span>✉️</span>
+            Want to connect?
+          </button>
+
+          <!-- Social Links -->
+          <div class="mt-8 flex flex-col gap-2">
+            <a href="[YOUR GITHUB]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-gray-900 bg-gray-100 hover:bg-gray-200 rounded-lg transition-colors text-xs font-medium">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v 3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+              GitHub
+            </a>
+            <a href="[YOUR YOUTUBE]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-red-600 bg-red-50 hover:bg-red-100 rounded-lg transition-colors text-xs font-medium">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+              YouTube
+            </a>
+            <a href="[YOUR INSTAGRAM]" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2 text-pink-600 bg-pink-50 hover:bg-pink-100 rounded-lg transition-colors text-xs font-medium">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.057-1.645.069-4.849.069-3.204 0-3.584-.012-4.849-.069-3.259-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zM5.838 12a6.162 6.162 0 1 1 12.324 0 6.162 6.162 0 0 1-12.324 0zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm4.965-10.322a1.44 1.44 0 1 1 2.881.001 1.44 1.44 0 0 1-2.881-.001z"/></svg>
+              Instagram
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Right Content Area -->
+    <div class="flex-1 px-8 py-12 max-w-3xl">
+      <!-- About Section -->
+      <section id="about" class="content-card">
+        <h2 class="section-heading mb-6">ABOUT</h2>
+        <div class="space-y-4 text-gray-700 leading-relaxed text-sm">
+          <p>
+            사용자 친화적인 웹 경험을 만드는 데 열정을 가진 학생 개발자입니다. 현재 HTML/CSS/JavaScript 기초에 깊이 있게 파고 있으며, 인터랙티브한 애플리케이션을 만들기 위해 React를 공부 중입니다.
+          </p>
+          <p>
+            디자인 아이디어를 실제 인터페이스로 만드는 것을 즐기며, 웹 성능, 접근성, 그리고 현대적인 개발 방식에 대해 배우는 것을 좋아합니다. 코딩하지 않을 때는 디자인 패턴을 탐구하고 최신 웹 기술을 공부합니다.
+          </p>
+          <p class="text-gray-600 text-sm pt-2">
+            🎯 현재 프론트엔드 입문 직무나 인턴십을 찾고 있습니다.
+          </p>
+        </div>
+      </section>
+
+      <!-- Skills Section -->
+      <section id="skills" class="content-card">
+        <h2 class="section-heading mb-6">SKILLS</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+            <span class="text-3xl mb-2 block">🌐</span>
+            <p class="text-sm font-semibold text-gray-900">HTML/CSS</p>
+            <p class="text-xs text-gray-600 mt-1">기초</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+            <span class="text-3xl mb-2 block">⚡</span>
+            <p class="text-sm font-semibold text-gray-900">JavaScript</p>
+            <p class="text-xs text-gray-600 mt-1">중급</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+            <span class="text-3xl mb-2 block">⚛️</span>
+            <p class="text-sm font-semibold text-gray-900">React</p>
+            <p class="text-xs text-gray-600 mt-1">학습중</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+            <span class="text-3xl mb-2 block">🎨</span>
+            <p class="text-sm font-semibold text-gray-900">Tailwind CSS</p>
+            <p class="text-xs text-gray-600 mt-1">숙련</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+            <span class="text-3xl mb-2 block">🔗</span>
+            <p class="text-sm font-semibold text-gray-900">Git/GitHub</p>
+            <p class="text-xs text-gray-600 mt-1">중급</p>
+          </div>
+          <div class="bg-gray-50 border border-gray-200 rounded-lg p-4 text-center">
+            <span class="text-3xl mb-2 block">📱</span>
+            <p class="text-sm font-semibold text-gray-900">반응형 디자인</p>
+            <p class="text-xs text-gray-600 mt-1">숙련</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Experience Section -->
+      <section id="experience" class="content-card">
+        <h2 class="section-heading mb-6">EXPERIENCE</h2>
+        <div class="space-y-6">
+          <div class="pb-6 border-b border-gray-200">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">프론트엔드 개발자</h3>
+            <p class="text-xs text-gray-600 mb-3">Company Name • Jan 2024 - Present</p>
+            <p class="text-sm text-gray-700">
+              React와 TypeScript를 사용한 웹 애플리케이션 개발 및 유지보수
+            </p>
+          </div>
+          <div class="pb-6 border-b border-gray-200">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">인턴 개발자</h3>
+            <p class="text-xs text-gray-600 mb-3">Another Company • Jun 2023 - Dec 2023</p>
+            <p class="text-sm text-gray-700">
+              HTML/CSS/JavaScript를 이용한 반응형 웹사이트 개발
+            </p>
+          </div>
+          <div>
+            <h3 class="font-bold text-gray-900 text-sm mb-1">프리랜스 웹 개발</h3>
+            <p class="text-xs text-gray-600 mb-3">Self-employed • 2023 - Present</p>
+            <p class="text-sm text-gray-700">
+              소규모 사업과 개인 프로젝트를 위한 웹사이트 개발
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section id="projects" class="content-card">
+        <h2 class="section-heading mb-6">PROJECTS</h2>
+        <div class="space-y-6">
+          <article class="pb-6 border-b border-gray-200">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">날씨 대시보드</h3>
+            <p class="text-xs text-gray-600 mb-3">Weather App</p>
+            <p class="text-sm text-gray-700 mb-3">
+              OpenWeatherMap API를 이용해 실시간 날씨 정보를 가져오는 반응형 날씨 앱입니다. 동적 날씨 아이콘, 온도 표시, 도시 검색 기능이 포함되어 있습니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">JavaScript</span>
+              <span class="tag-pill">API</span>
+              <span class="tag-pill">CSS Grid</span>
+            </div>
+          </article>
+
+          <article class="pb-6 border-b border-gray-200">
+            <h3 class="font-bold text-gray-900 text-sm mb-1">React Todo 앱</h3>
+            <p class="text-xs text-gray-600 mb-3">Task Management App</p>
+            <p class="text-sm text-gray-700 mb-3">
+              React로 만든 완전한 기능의 할일 관리 앱입니다. 할일 추가/삭제/완료 기능, 로컬 스토리지 저장, 깔끔한 인터페이스가 특징입니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">React</span>
+              <span class="tag-pill">Hooks</span>
+              <span class="tag-pill">LocalStorage</span>
+            </div>
+          </article>
+
+          <article>
+            <h3 class="font-bold text-gray-900 text-sm mb-1">반응형 랜딩 페이지</h3>
+            <p class="text-xs text-gray-600 mb-3">Landing Page</p>
+            <p class="text-sm text-gray-700 mb-3">
+              시맨틱 HTML과 CSS로 만든 현대적이고 완벽한 반응형 랜딩 페이지입니다. 웹 디자인 모범 사례, 접근성, 모바일 우선 설계를 보여줍니다.
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <span class="tag-pill">HTML</span>
+              <span class="tag-pill">CSS</span>
+              <span class="tag-pill">Responsive</span>
+            </div>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-gray-200 py-8 px-6 text-center text-gray-600 text-sm">
+    <p>© 2026 YourName. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when a link is clicked
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+
+</body>
+
+</html>
